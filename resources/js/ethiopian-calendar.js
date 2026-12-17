@@ -19,6 +19,15 @@ export class EthiopianCalendar {
         return y % 4 === 3 || y % 4 === -1;
     }
 
+    /**
+     * Day of the week, 0 = Sunday (እሑድ) ... 6 = Saturday (ቅዳሜ), the order of dayNames.
+     * The Julian day number counts from a Monday, so (JDN + 1) % 7 puts Sunday at 0.
+     */
+    dayOfWeek(year, month, day) {
+        const jdn = Math.floor(this.toJD(year, month, day) + 0.5);
+        return ((jdn + 1) % 7 + 7) % 7;
+    }
+
     daysInMonth(year, month) {
         return this.daysPerMonth[month - 1] + (month === 13 && this.leapYear(year) ? 1 : 0);
     }

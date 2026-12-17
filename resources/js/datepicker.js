@@ -60,8 +60,8 @@ export default function amharicDatepicker(config) {
         },
 
         updateCalendar() {
-            const firstDayOfMonth = this.calendar.toJD(this.displayYear, this.displayMonth, 1);
-            const startDayOfWeek = (Math.floor(firstDayOfMonth + 0.5) + 2) % 7;
+            // Column of the 1st (0 = Sunday). It was (JDN + 2) % 7, which put every date one weekday late.
+            const startDayOfWeek = this.calendar.dayOfWeek(this.displayYear, this.displayMonth, 1);
             
             const daysInMonth = this.calendar.daysInMonth(this.displayYear, this.displayMonth);
             const daysInPrevMonth = this.displayMonth === 1 
